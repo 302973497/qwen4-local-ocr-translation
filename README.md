@@ -248,4 +248,8 @@ curl.exe http://127.0.0.1:8080/v1/models
 
 ## 致谢
 
+- [Qwen](https://huggingface.co/Qwen/Qwen4-35B-A3B) — Qwen4-35B-A3B 官方模型。
+- [nokeepai](https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-Basalt) — Qwen4-35B-A3B-Unbound NVFP4 PLE Q8_0 Basalt 量化包。
+- [Basalt](https://github.com/jesdga95/basalt) — 本地推理引擎。
+- [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness) — 开源 agent harness，本项目的模型评测客户端。
 - [LunaTranslator](https://github.com/HIllya51/LunaTranslator) — 开源视觉小说翻译器，本项目 OCR / 翻译配置的目标客户端（[官方文档](https://docs.lunatranslator.org/zh/README.html)）。
