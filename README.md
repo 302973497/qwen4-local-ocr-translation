@@ -1,6 +1,9 @@
 # Qwen4 本地 OCR / 翻译配置：Basalt + DSH + LunaTranslator
 
-本仓库只记录一套实测过的本地配置：**Basalt 运行 Qwen4**，再提供给 **DSH**、**LunaTranslator 的视觉 OCR 和翻译引擎**使用。
+本仓库只记录一套实测过的本地配置：**Basalt 运行 Qwen4**。这里有两个用途不同的客户端：
+
+- **DSH**：把 Qwen4 放进真实的 agent / 编程环境做模型评测。
+- **LunaTranslator**：把同一个 Qwen4 用于日常的视觉 OCR 和翻译。
 
 实测环境（2026-12-17）：Windows 11、RTX 5090 D 32GB、Basalt v0.8.0、LunaTranslator 12.1.4.10、DSH 桌面版。
 
@@ -8,6 +11,7 @@
 
 - [版本与链接](#版本与链接)
 - [Basalt 配置](#basalt-配置)
+- [DSH 评测用途](#dsh-评测用途)
 - [DSH 连接配置](#dsh-连接配置)
 - [LunaTranslator OCR](#lunatranslator-ocr)
 - [LunaTranslator 翻译](#lunatranslator-翻译)
@@ -23,7 +27,7 @@
 | 模型文件 | [Qwen4-35B-A3B-Unbound-NVFP4-PLE-Q8_0.basalt](https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-Basalt/resolve/main/Qwen4-35B-A3B-Unbound-NVFP4-PLE-Q8_0.basalt)（约 44.6 GB / 41.6 GiB） |
 | 模型镜像站 | [hf-mirror.com/nokeepai/Qwen4-35B-A3B-Unbound-Basalt](https://hf-mirror.com/nokeepai/Qwen4-35B-A3B-Unbound-Basalt) |
 | LunaTranslator | 12.1.4.10 |
-| DSH | 桌面版，使用 `desktop` profile |
+| DSH | 桌面版，使用 `desktop` profile；用于 Qwen4 模型评测 |
 
 完整链接（可直接复制）：
 
@@ -97,6 +101,30 @@ Model ID: qwen4
 ```
 
 Basalt 同时支持 OpenAI 和 Anthropic API；本页的 DSH 与 Luna 都使用 OpenAI 兼容的 `/v1` 接口。
+
+## DSH 评测用途
+
+这条 DSH 链路不是生产翻译链路，而是 Qwen4 的评测环境。DSH 能调用工具、读写文件、运行测试，比单纯 curl 对话更能暴露模型在真实 agent 工作流里的问题。主要检查四件事：
+
+1. **是否真的无审查**
+   - 用同一组平时容易触发拒绝或回避的测试提示，在 DSH 里做多轮对话，记录模型是直接回答、转移话题、机械说教，还是附加隐藏限制。
+   - 不能只凭模型名里的 `Unbound` / `Uncensored` 下结论，要看实际回复行为。
+
+2. **Token 速度**
+   - 在 DSH 里跑实际对话和代码任务，观察首 token 延迟和持续输出速度。
+   - Basalt 的 `/v1/chat/completions` 响应会返回 `timings`，可用于细看底层速度：`prompt_per_second`（输入处理）、`predicted_per_second`（输出解码）、`prompt_ms` / `predicted_ms`、`cache_n`（缓存 token）以及 `draft_n` / `draft_n_accepted`。
+   - 记录速度时必须同时记上下文长度、`reasoning_effort` 档位、缓存命中情况和当时是否有 Luna 的并发请求，否则数字没有可比性。
+
+3. **模型智力水准**
+   - 用真实任务评估：需求理解、代码阅读、任务分解、工具调用、修改正确性、测试验证、多轮纠错和长上下文保持。
+   - 重点看正确率、人工介入次数、工具调用是否稳定、是否编造不存在的文件/API，而不是只看一次回答的观感。
+   - 可以分别测试 DSH 的 `off` / `low` / `high` / `xhigh` reasoning 档位，找出速度与质量的平衡点。
+
+4. **能否担当编程主力**
+   - 直接拿真实仓库给 DSH 做完整任务：修 bug、加功能、跨文件修改、跑测试、根据失败继续修、长会话续做。
+   - 只有在真实工程任务里稳定完成、diff 可接受、复核成本低，才考虑让它当编程主力；否则更适合作为辅助、初审或第二意见模型。
+
+这条链路的评估目标是：**Qwen4 是否真的无审查、快不快、够不够聪明，以及能否替代当前主力编程模型。**
 
 ## DSH 连接配置
 
