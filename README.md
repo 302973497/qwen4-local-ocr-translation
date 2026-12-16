@@ -3,7 +3,7 @@
 本仓库只记录一套实测过的本地配置：**Basalt 运行 Qwen4**。这里有两个用途不同的客户端：
 
 - **DSH**：把 Qwen4 放进真实的 agent / 编程环境做模型评测。
-- **LunaTranslator**：把同一个 Qwen4 用于日常的视觉 OCR 和翻译。
+- **[LunaTranslator](https://github.com/HIllya51/LunaTranslator)**：把同一个 Qwen4 用于日常的视觉 OCR 和翻译。
 
 实测环境（2026-12-17）：Windows 11、RTX 5090 D 32GB、Basalt v0.8.0、LunaTranslator 12.1.4.10、DSH 桌面版。
 
@@ -26,7 +26,7 @@
 | Qwen4 模型 | [nokeepai/Qwen4-35B-A3B-Unbound-Basalt](https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-Basalt) |
 | 模型文件 | [Qwen4-35B-A3B-Unbound-NVFP4-PLE-Q8_0.basalt](https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-Basalt/resolve/main/Qwen4-35B-A3B-Unbound-NVFP4-PLE-Q8_0.basalt)（约 44.6 GB / 41.6 GiB） |
 | 模型镜像站 | [hf-mirror.com/nokeepai/Qwen4-35B-A3B-Unbound-Basalt](https://hf-mirror.com/nokeepai/Qwen4-35B-A3B-Unbound-Basalt) |
-| LunaTranslator | 12.1.4.10 |
+| LunaTranslator | [12.1.4.10](https://github.com/HIllya51/LunaTranslator)（[官方文档](https://docs.lunatranslator.org/zh/README.html)） |
 | DSH | 桌面版，使用 `desktop` profile；用于 Qwen4 模型评测 |
 
 完整链接（可直接复制）：
