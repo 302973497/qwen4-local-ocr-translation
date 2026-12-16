@@ -17,6 +17,7 @@
 - [LunaTranslator 翻译](#lunatranslator-翻译)
 - [快速检查](#快速检查)
 - [注意事项](#注意事项)
+- [致谢](#致谢)
 
 ## 版本与链接
 
@@ -244,3 +245,7 @@ curl.exe http://127.0.0.1:8080/v1/models
 - 8080 端口默认只在本机使用，不要直接暴露到公网。
 - 如果需要手动修改 Luna 的 `userconfig` 文件，先退出 LunaTranslator，避免退出时覆盖修改。
 - Qwen4 Unbound NVFP4 是第三方量化模型，许可证和使用限制请以模型仓库为准。
+
+## 致谢
+
+- [LunaTranslator](https://github.com/HIllya51/LunaTranslator) — 开源视觉小说翻译器，本项目 OCR / 翻译配置的目标客户端（[官方文档](https://docs.lunatranslator.org/zh/README.html)）。
