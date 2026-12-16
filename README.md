@@ -20,9 +20,32 @@
 |---|---|
 | Basalt 引擎 | [v0.8.0](https://github.com/jesdga95/basalt/releases/tag/v0.8.0)（Windows x64：`basalt-v0.8.0-windows-x64.zip`） |
 | Qwen4 模型 | [nokeepai/Qwen4-35B-A3B-Unbound-Basalt](https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-Basalt) |
-| 模型文件 | [Qwen4-35B-A3B-Unbound-NVFP4-PLE-Q8_0.basalt](https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-Basalt/blob/main/Qwen4-35B-A3B-Unbound-NVFP4-PLE-Q8_0.basalt)（约 44.6 GB / 41.6 GiB） |
+| 模型文件 | [Qwen4-35B-A3B-Unbound-NVFP4-PLE-Q8_0.basalt](https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-Basalt/resolve/main/Qwen4-35B-A3B-Unbound-NVFP4-PLE-Q8_0.basalt)（约 44.6 GB / 41.6 GiB） |
+| 模型镜像站 | [hf-mirror.com/nokeepai/Qwen4-35B-A3B-Unbound-Basalt](https://hf-mirror.com/nokeepai/Qwen4-35B-A3B-Unbound-Basalt) |
 | LunaTranslator | 12.1.4.10 |
 | DSH | 桌面版，使用 `desktop` profile |
+
+完整链接（可直接复制）：
+
+```text
+Hugging Face 仓库：
+https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-Basalt
+
+Hugging Face 模型文件：
+https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-Basalt/resolve/main/Qwen4-35B-A3B-Unbound-NVFP4-PLE-Q8_0.basalt
+
+hf-mirror 镜像站：
+https://hf-mirror.com/nokeepai/Qwen4-35B-A3B-Unbound-Basalt
+
+hf-mirror 模型文件：
+https://hf-mirror.com/nokeepai/Qwen4-35B-A3B-Unbound-Basalt/resolve/main/Qwen4-35B-A3B-Unbound-NVFP4-PLE-Q8_0.basalt
+```
+
+国内网络使用 Hugging Face 命令时，可以先设置镜像环境变量：
+
+```powershell
+$env:HF_ENDPOINT = "https://hf-mirror.com"
+```
 
 相关仓库：[Qwen3-TTS 原生 Windows 版 / Luna TTS 配置](https://github.com/302973497/qwen3-tts-native-win)
 
