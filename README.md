@@ -1,4 +1,4 @@
-# Qwen4 本地 OCR / 翻译配置：Basalt + DSH + LunaTranslator
+# Qwen4 本地调试以及 OCR / 翻译配置：DSH + Basalt + Qwen4 + LunaTranslator
 
 本仓库只记录一套实测过的本地配置：**Basalt 运行 Qwen4**。这里有两个用途不同的客户端：
 
